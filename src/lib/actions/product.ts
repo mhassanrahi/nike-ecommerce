@@ -27,6 +27,12 @@ import {
 
 import { NormalizedProductFilters } from "@/lib/utils/query";
 
+// Utility function to validate UUID format
+function isValidUUID(id: string): boolean {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(id);
+}
+
 type ProductListItem = {
   id: string;
   name: string;
@@ -225,6 +231,11 @@ export type FullProduct = {
 };
 
 export async function getProduct(productId: string): Promise<FullProduct | null> {
+  // Validate that productId is a valid UUID
+  if (!isValidUUID(productId)) {
+    return null;
+  }
+
   const rows = await db
     .select({
       productId: products.id,
@@ -399,6 +410,11 @@ export type RecommendedProduct = {
 };
 
 export async function getProductReviews(productId: string): Promise<Review[]> {
+  // Validate that productId is a valid UUID
+  if (!isValidUUID(productId)) {
+    return [];
+  }
+
   const rows = await db
     .select({
       id: reviews.id,
@@ -425,6 +441,11 @@ export async function getProductReviews(productId: string): Promise<Review[]> {
 }
 
 export async function getRecommendedProducts(productId: string): Promise<RecommendedProduct[]> {
+  // Validate that productId is a valid UUID
+  if (!isValidUUID(productId)) {
+    return [];
+  }
+
   const base = await db
     .select({
       id: products.id,
